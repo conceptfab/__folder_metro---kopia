@@ -3,12 +3,12 @@ import './globals.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'Metro Office Furniture – Catalogues',
+  title: 'METRO – Catalogues',
   description:
-    'Metro Office Furniture product catalogues. QX, QS, TS, VR, FM desk systems. FOTA conference furniture. MRC reception desks.',
-  authors: [{ name: 'Metro' }],
+    'METRO product catalogues. QX, QS, TS, VR, FM desk systems. FOTA conference furniture. MRC reception desks.',
+  authors: [{ name: 'METRO' }],
   openGraph: {
-    title: 'Metro Office Furniture – Catalogues',
+    title: 'METRO – Catalogues',
     description: 'Product catalogues – browse by collection',
     type: 'website',
   },

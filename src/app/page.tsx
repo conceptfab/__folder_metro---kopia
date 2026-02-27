@@ -6,6 +6,12 @@ import { getCatalogList, getGlobalConfig } from '@/lib/catalog-loader';
 import type { GlobalConfig } from '@/lib/catalog-loader';
 import { LayoutGrid } from 'lucide-react';
 
+function formatCatalogHeading(catalogId: string): string {
+  const match = catalogId.match(/^QX-(\d+)$/i);
+  if (match) return `QX ${match[1]}`;
+  return catalogId.toUpperCase();
+}
+
 export default function IndexPage() {
   const [catalogs, setCatalogs] = useState<
     Array<{
@@ -36,7 +42,7 @@ export default function IndexPage() {
       <header className="border-b border-border bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <h1 className="font-display font-bold text-2xl text-foreground">
-            {globalConfig?.siteTitle ?? 'Metro Office Furniture'}
+            {globalConfig?.siteTitle ?? 'METRO'}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
             {globalConfig?.siteSubtitle ??
@@ -63,21 +69,18 @@ export default function IndexPage() {
             <p className="text-muted-foreground">Loading catalogues…</p>
           ) : (
             <>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {catalogs.map(({ id, meta }) => (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {catalogs.map(({ id }) => (
                   <Link
                     key={id}
                     href={`/catalog/${id}`}
-                    className="group block p-6 rounded-lg border border-border bg-surface-elevated hover:border-accent hover:shadow-md transition-all min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="group flex aspect-square flex-col p-4 rounded-lg border border-border bg-surface-elevated hover:border-accent hover:shadow-md transition-all min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     <h3 className="font-display font-semibold text-foreground group-hover:text-accent transition-colors">
-                      {meta.collectionName}
+                      {formatCatalogHeading(id)}
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-                      {meta.description}
-                    </p>
-                    <span className="inline-block mt-3 text-sm font-medium text-accent group-hover:underline">
-                      View catalogue →
+                    <span className="inline-block mt-auto self-end text-sm font-medium text-accent group-hover:underline">
+                      View →
                     </span>
                   </Link>
                 ))}
@@ -96,7 +99,7 @@ export default function IndexPage() {
       <footer className="mt-16 py-8 border-t border-border text-center">
         <p className="text-muted-foreground text-sm">
           {globalConfig?.footerText ??
-            '© 2025 Metro Office Furniture. Co-financed by European Funds (PARP).'}
+            'CONCEPT / CREATION / EXECUTION BY CONCEPTFAB'}
         </p>
       </footer>
     </div>

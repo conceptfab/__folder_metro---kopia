@@ -25,10 +25,9 @@ export interface GlobalConfig {
 
 const DEFAULT_GLOBAL_CONFIG: GlobalConfig = {
   brandName: 'Metro',
-  siteTitle: 'Metro Office Furniture',
+  siteTitle: 'METRO',
   siteSubtitle: 'Product catalogues — browse by collection',
-  footerText:
-    '© 2025 Metro Office Furniture. Co-financed by European Funds (PARP).',
+  footerText: 'CONCEPT / CREATION / EXECUTION BY CONCEPTFAB',
   catalogListTitle: 'Available catalogues',
 };
 
