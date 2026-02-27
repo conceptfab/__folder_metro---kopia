@@ -45,10 +45,10 @@ const VariantsSection = ({ data }: VariantsSectionProps) => {
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.2 }}
-            className="bg-surface rounded-lg p-8 lg:p-12 sticky top-24"
+            className="sticky top-24"
           >
             <div
-              className="rounded-md overflow-hidden transition-all duration-300"
+              className="w-full bg-surface/30 mix-blend-multiply p-8 lg:p-12 flex justify-center items-center relative transition-all duration-300 group"
               style={{
                 filter:
                   selectedColor > 2
@@ -59,12 +59,12 @@ const VariantsSection = ({ data }: VariantsSectionProps) => {
               <img
                 src={data.previewImage}
                 alt={`Desk in ${data.desktopColors[selectedColor].name} finish with ${data.frameColors[selectedFrame].name} frame`}
-                className="w-full h-auto"
+                className="w-full h-auto object-contain max-h-[500px] group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
               />
             </div>
-            <div className="mt-4 text-center" aria-live="polite">
-              <p className="font-display font-semibold text-foreground">
+            <div className="mt-6 text-center" aria-live="polite">
+              <p className="font-display font-semibold text-foreground text-lg">
                 {data.sizes[selectedSize].label.replace(' × ', '')}
               </p>
               <p className="text-sm text-muted-foreground">
@@ -161,18 +161,16 @@ const VariantsSection = ({ data }: VariantsSectionProps) => {
                     onClick={() => setSelectedSize(i)}
                     role="radio"
                     aria-checked={selectedSize === i}
-                    className={`p-4 rounded-lg border text-left transition-all min-h-[44px] ${
+                    className={`p-4 text-left transition-all min-h-[44px] ${
                       selectedSize === i
-                        ? 'border-accent bg-warm-light'
-                        : 'border-border bg-surface-elevated hover:border-muted-foreground'
+                        ? 'border-b-2 border-foreground'
+                        : 'border-b-2 border-transparent text-muted-foreground hover:border-muted'
                     }`}
                   >
-                    <span className="font-display font-semibold text-foreground text-sm block">
+                    <span className="font-display font-bold text-base block">
                       {s.label}
                     </span>
-                    <span className="text-xs text-muted-foreground">
-                      {s.desc}
-                    </span>
+                    <span className="text-xs">{s.desc}</span>
                   </button>
                 ))}
               </div>

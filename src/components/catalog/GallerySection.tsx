@@ -54,15 +54,15 @@ const GallerySection = ({ data }: GallerySectionProps) => {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.1 }}
               onClick={() => openLightbox(i)}
-              className={`group relative overflow-hidden rounded-lg ${
+              className={`group relative overflow-hidden ${
                 i === 0 ? 'col-span-2 lg:col-span-2 row-span-2' : ''
-              } min-h-[44px]`}
+              } min-h-[44px] shadow-lg`}
               aria-label={`View ${img.category} image in fullscreen`}
             >
               <img
                 src={img.src}
                 alt={img.alt}
-                className="w-full h-full object-cover aspect-[4/3] group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover aspect-[4/3] group-hover:scale-110 transition-transform duration-700"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors flex items-center justify-center">
@@ -71,7 +71,7 @@ const GallerySection = ({ data }: GallerySectionProps) => {
                   size={28}
                 />
               </div>
-              <span className="absolute bottom-3 left-3 bg-card/90 backdrop-blur-sm text-card-foreground text-xs font-medium px-3 py-1 rounded-md">
+              <span className="absolute bottom-3 left-3 bg-card/90 backdrop-blur-sm text-card-foreground text-xs font-medium px-3 py-1">
                 {img.category}
               </span>
             </motion.button>

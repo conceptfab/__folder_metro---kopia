@@ -42,7 +42,7 @@ const AssemblySection = ({ data }: AssemblySectionProps) => {
               initial={{ opacity: 0, y: 24 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1 + i * 0.08 }}
-              className="bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/10 rounded-lg p-6"
+              className="bg-primary-foreground/5 backdrop-blur-md p-8 hover:bg-primary-foreground/10 transition-colors rounded-none"
             >
               <div className="w-8 h-8 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-display font-bold text-sm mb-3">
                 {s.step}
@@ -61,7 +61,7 @@ const AssemblySection = ({ data }: AssemblySectionProps) => {
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.6 }}
-          className="bg-primary-foreground/5 backdrop-blur-sm border border-primary-foreground/10 rounded-lg p-6 lg:p-8 mb-12"
+          className="bg-transparent p-6 lg:p-8 mb-12 rounded-none"
         >
           <h3 className="font-display font-semibold text-primary-foreground mb-4 flex items-center gap-2">
             <Package size={20} className="text-primary-foreground" />
@@ -70,7 +70,7 @@ const AssemblySection = ({ data }: AssemblySectionProps) => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm" role="table">
               <thead>
-                <tr className="border-b border-white/20">
+                <tr className="border-b-2 border-primary-foreground/20">
                   <th className="text-left py-2 pr-4 text-on-dark-muted font-medium">
                     Code
                   </th>
@@ -81,7 +81,10 @@ const AssemblySection = ({ data }: AssemblySectionProps) => {
               </thead>
               <tbody>
                 {data.orderCodes.map((o) => (
-                  <tr key={o.code} className="border-b border-white/15">
+                  <tr
+                    key={o.code}
+                    className="border-b border-primary-foreground/10 hover:bg-primary-foreground/5 transition-colors"
+                  >
                     <td className="py-3 pr-4 text-on-dark font-mono text-xs font-medium">
                       {o.code}
                     </td>
@@ -97,19 +100,15 @@ const AssemblySection = ({ data }: AssemblySectionProps) => {
           initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.8 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-6"
         >
-          <button className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-md font-display font-semibold text-sm uppercase tracking-wider hover:opacity-90 transition-opacity min-h-[44px]">
+          <button className="inline-flex items-center gap-3 bg-accent text-accent-foreground px-10 py-5 rounded-full font-display font-bold text-sm uppercase tracking-widest hover:scale-105 transition-transform min-h-[44px]">
             <Mail size={18} />
             {data.ctaLabels.quote}
           </button>
-          <button className="inline-flex items-center gap-2 bg-primary-foreground/10 text-primary-foreground border border-primary-foreground/20 px-8 py-4 rounded-md font-display font-semibold text-sm uppercase tracking-wider hover:bg-primary-foreground/20 transition-colors min-h-[44px]">
+          <button className="inline-flex items-center gap-3 bg-transparent text-primary-foreground px-10 py-5 rounded-full font-display font-bold text-sm uppercase tracking-widest hover:bg-primary-foreground/10 transition-colors min-h-[44px]">
             <FileDown size={18} />
             {data.ctaLabels.pdf}
-          </button>
-          <button className="inline-flex items-center gap-2 text-on-dark-muted hover:text-on-dark px-4 py-4 font-display text-sm transition-colors min-h-[44px]">
-            <Phone size={18} />
-            {data.ctaLabels.contact}
           </button>
         </motion.div>
 

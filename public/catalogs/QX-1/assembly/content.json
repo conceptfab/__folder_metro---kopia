@@ -1,36 +1,36 @@
 {
-  "sectionLabel": "Getting Started",
-  "title": "Assembly & ordering",
+  "sectionLabel": "Setup",
+  "title": "Box to desk. Fast.",
   "steps": [
     {
       "step": 1,
-      "title": "Unpack frame",
-      "desc": "Remove frame components from packaging. Verify all parts against the included checklist."
+      "title": "Unpack",
+      "desc": "Lift frame from the box. Check the parts."
     },
     {
       "step": 2,
-      "title": "Assemble legs",
-      "desc": "Click-lock the column tubes into the crossbar. No tools required for this step."
+      "title": "Snap legs",
+      "desc": "Click-lock columns to the crossbar. Zero tools needed."
     },
     {
       "step": 3,
-      "title": "Attach feet",
-      "desc": "Screw levelling feet into column bases. Adjust for uneven floors as needed."
+      "title": "Add feet",
+      "desc": "Screw in levellers. Balance the base."
     },
     {
       "step": 4,
-      "title": "Mount desktop",
-      "desc": "Place desktop face-down on soft surface. Align frame and secure with 6 included screws."
+      "title": "Mount top",
+      "desc": "Flip top face-down. Drop frame. Drive 6 screws."
     },
     {
       "step": 5,
-      "title": "Connect power",
-      "desc": "Route motor cables through cable spine. Connect control box and plug into mains power."
+      "title": "Plug in",
+      "desc": "Route spine cables. Connect the hub and power up."
     },
     {
       "step": 6,
-      "title": "Flip & calibrate",
-      "desc": "Carefully flip desk upright. Run auto-calibration by holding ▼ button for 5 seconds."
+      "title": "Calibrate",
+      "desc": "Flip upright. Hold ▼ for 5s. Ready to flow."
     }
   ],
   "orderCodes": [
@@ -56,10 +56,10 @@
     }
   ],
   "ctaLabels": {
-    "quote": "Request a Quote",
-    "pdf": "Download PDF",
-    "contact": "Contact Sales"
+    "quote": "Get Quote",
+    "pdf": "Get PDF",
+    "contact": "Talk to us"
   },
-  "footerText": "© 2025 METRO. All rights reserved. Catalogue version QX-2025.1",
-  "versionInfo": "Co-financed by European Funds (PARP). All products meet WCAG 2.1 AA accessibility standards."
+  "footerText": "© 2025 METRO. Built for movement. QX-2025.1",
+  "versionInfo": "Co-financed by EU Funds. Fully WCAG 2.1 AA compliant."
 }

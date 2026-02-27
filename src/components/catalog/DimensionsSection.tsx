@@ -46,7 +46,7 @@ const DimensionsSection = ({ data }: DimensionsSectionProps) => {
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.2 }}
-            className="lg:col-span-3 bg-surface-elevated rounded-lg border border-border p-8"
+            className="lg:col-span-3 bg-transparent p-0 lg:p-8 flex items-center justify-center"
           >
             <svg
               viewBox="0 0 600 350"
@@ -191,14 +191,17 @@ const DimensionsSection = ({ data }: DimensionsSectionProps) => {
             transition={{ delay: 0.3 }}
             className="lg:col-span-2"
           >
-            <h3 className="font-display font-semibold text-foreground mb-4">
+            <h3 className="font-display font-bold text-2xl text-foreground mb-6">
               Technical Specifications
             </h3>
-            <dl className="divide-y divide-border">
+            <dl className="space-y-4">
               {data.specs.map((s) => (
-                <div key={s.label} className="py-3 flex justify-between gap-4">
-                  <dt className="text-muted-foreground text-sm">{s.label}</dt>
-                  <dd className="text-foreground text-sm font-medium text-right">
+                <div
+                  key={s.label}
+                  className="py-2 flex justify-between gap-4 border-b border-border/50"
+                >
+                  <dt className="text-muted-foreground text-base">{s.label}</dt>
+                  <dd className="text-foreground text-base font-bold text-right">
                     {s.value}
                   </dd>
                 </div>

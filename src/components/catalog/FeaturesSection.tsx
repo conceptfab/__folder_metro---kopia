@@ -50,25 +50,25 @@ const FeaturesSection = ({ data }: FeaturesSectionProps) => {
                   role="tab"
                   aria-selected={activeFeature === i}
                   onClick={() => setActiveFeature(i)}
-                  className={`w-full text-left px-4 py-4 rounded-lg flex items-center gap-3 transition-all min-h-[44px] ${
+                  className={`w-full text-left px-6 py-5 flex items-center gap-4 transition-all min-h-[44px] rounded-none ${
                     activeFeature === i
-                      ? 'bg-surface-elevated border border-accent shadow-sm'
-                      : 'hover:bg-surface-elevated border border-transparent'
+                      ? 'bg-foreground text-background shadow-lg scale-105'
+                      : 'hover:bg-muted text-foreground'
                   }`}
                 >
                   <Icon
-                    size={20}
+                    size={24}
                     className={
                       activeFeature === i
                         ? 'text-accent'
-                        : 'text-muted-foreground'
+                        : 'text-muted-foreground group-hover:text-foreground'
                     }
                   />
                   <span
-                    className={`font-display text-sm font-medium ${
+                    className={`font-display text-lg font-bold ${
                       activeFeature === i
-                        ? 'text-foreground'
-                        : 'text-muted-foreground'
+                        ? 'text-background'
+                        : 'text-foreground'
                     }`}
                   >
                     {f.title}
@@ -84,7 +84,7 @@ const FeaturesSection = ({ data }: FeaturesSectionProps) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
             role="tabpanel"
-            className="lg:col-span-2 bg-surface-elevated border border-border rounded-lg p-8 lg:p-10"
+            className="lg:col-span-2 bg-transparent p-8 lg:p-12 flex flex-col justify-center rounded-none"
           >
             {(() => {
               const f = data.items[activeFeature];
@@ -111,7 +111,7 @@ const FeaturesSection = ({ data }: FeaturesSectionProps) => {
               );
             })()}
 
-            <div className="mt-8 bg-surface rounded-lg p-6 border border-border">
+            <div className="mt-12 bg-muted/50 p-8 rounded-none">
               <div className="flex items-center justify-center h-40">
                 <motion.div
                   className="w-48 h-3 bg-border rounded-full relative"

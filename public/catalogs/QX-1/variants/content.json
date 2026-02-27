@@ -1,6 +1,6 @@
 {
-  "sectionLabel": "Configuration",
-  "title": "Make it yours",
+  "sectionLabel": "Config",
+  "title": "Your setup. Your rules.",
   "desktopColors": [
     { "name": "Natural Oak", "code": "#c9a96e", "ral": "Similar to RAL 1001" },
     { "name": "Walnut Dark", "code": "#5c3a21", "ral": "Similar to RAL 8007" },
@@ -14,27 +14,27 @@
     { "name": "White", "code": "#f0f0f0" }
   ],
   "sizes": [
-    { "label": "1200 × 600", "desc": "Compact" },
-    { "label": "1400 × 700", "desc": "Standard" },
-    { "label": "1600 × 800", "desc": "Executive" },
-    { "label": "1800 × 800", "desc": "Large" },
-    { "label": "2000 × 900", "desc": "L-Shape" }
+    { "label": "1200 × 600", "desc": "Focus" },
+    { "label": "1400 × 700", "desc": "Core" },
+    { "label": "1600 × 800", "desc": "Pro" },
+    { "label": "1800 × 800", "desc": "Max" },
+    { "label": "2000 × 900", "desc": "Corner" }
   ],
   "previewImage": "packshot.jpg",
-  "comparisonBasicLabel": "QX Basic",
-  "comparisonPremiumLabel": "QX Premium",
+  "comparisonBasicLabel": "QX Core",
+  "comparisonPremiumLabel": "QX Pro",
   "comparisonTable": [
     {
-      "feature": "Height adjustment",
-      "basic": "Manual crank",
-      "premium": "Electric dual motor"
+      "feature": "Lift system",
+      "basic": "Smooth crank",
+      "premium": "Electric dual-motor"
     },
-    { "feature": "Memory presets", "basic": "—", "premium": "4 positions" },
+    { "feature": "Digital memory", "basic": "—", "premium": "4 smart presets" },
     {
-      "feature": "Cable management",
-      "basic": "Basic tray",
-      "premium": "Integrated spine + tray"
+      "feature": "Cable routing",
+      "basic": "Clean tray",
+      "premium": "Stealth spine + tray"
     },
-    { "feature": "Load capacity", "basic": "80 kg", "premium": "120 kg" }
+    { "feature": "Max payload", "basic": "80 kg", "premium": "120 kg" }
   ]
 }

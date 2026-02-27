@@ -130,7 +130,7 @@ const HeroSection = ({ data }: HeroSectionProps) => {
             loading={i === 0 ? 'eager' : 'lazy'}
           />
         ))}
-        <div className="absolute inset-0 bg-[hsl(var(--hero-overlay)/0.65)] z-[2]" />
+        <div className="hero-overlay-layer absolute inset-0 bg-[hsl(var(--hero-overlay)/0.65)] z-[2]" />
       </div>
 
       {hasSlider && displayImages.length > 1 && (

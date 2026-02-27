@@ -35,22 +35,24 @@ const MaterialsSection = ({ data }: MaterialsSectionProps) => {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <motion.figure
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.2 }}
-            className="rounded-lg overflow-hidden"
+            className="flex flex-col"
           >
-            <img
-              src={data.detailImage}
-              alt={data.detailImageAlt}
-              className="w-full h-auto aspect-square object-cover"
-              loading="lazy"
-            />
-            <figcaption className="mt-3 text-sm text-muted-foreground text-center">
+            <figure className="overflow-hidden shadow-2xl mb-4 group relative">
+              <img
+                src={data.detailImage}
+                alt={data.detailImageAlt}
+                className="w-full h-auto aspect-square object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+            </figure>
+            <p className="text-sm text-muted-foreground text-center px-4">
               {data.detailImageCaption}
-            </figcaption>
-          </motion.figure>
+            </p>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -80,7 +82,7 @@ const MaterialsSection = ({ data }: MaterialsSectionProps) => {
                 {data.swatches.map((s) => (
                   <div key={s.name} className="text-center group">
                     <div
-                      className="w-full aspect-square rounded-lg border border-border group-hover:scale-105 transition-transform shadow-sm"
+                      className="w-full aspect-square group-hover:scale-110 transition-transform shadow-md"
                       style={{ backgroundColor: s.hex }}
                       role="img"
                       aria-label={`${s.name} colour swatch`}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Sora:wght@300..800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -178,4 +178,142 @@ html {
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--muted-foreground) / 0.3);
   border-radius: 3px;
+}
+
+/* QX-2 dedicated visual direction: minimalist + youthful tech feel */
+.catalog-qx2 {
+  --background: 220 14% 96%;
+  --foreground: 220 10% 11%;
+  --surface: 220 11% 92%;
+  --surface-elevated: 0 0% 100%;
+  --muted: 220 10% 88%;
+  --muted-foreground: 220 8% 33%;
+  --border: 220 9% 80%;
+  --primary: 220 10% 12%;
+  --primary-foreground: 0 0% 97%;
+  --accent: 220 7% 23%;
+  --accent-foreground: 0 0% 98%;
+  --hero-overlay: 220 12% 9%;
+  --radius: 1rem;
+  position: relative;
+  overflow: clip;
+}
+
+.catalog-qx2::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70rem 40rem at 10% -10%, hsl(220 7% 26% / 0.12), transparent 60%),
+    radial-gradient(55rem 30rem at 100% 15%, hsl(220 7% 40% / 0.08), transparent 60%),
+    linear-gradient(180deg, hsl(220 12% 98%), hsl(220 13% 94%));
+}
+
+.catalog-qx2 .skip-link {
+  border-radius: 999px;
+}
+
+.catalog-qx2 nav {
+  backdrop-filter: blur(12px);
+}
+
+.catalog-qx2 nav .font-display {
+  font-family: 'Sora', var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.catalog-qx2 section {
+  position: relative;
+}
+
+.catalog-qx2 #cover {
+  min-height: 92svh;
+}
+
+.catalog-qx2 #cover .hero-overlay-layer {
+  background:
+    linear-gradient(180deg, hsl(var(--hero-overlay) / 0.28) 0%, hsl(var(--hero-overlay) / 0.76) 100%) !important;
+}
+
+.catalog-qx2 #cover h1 {
+  font-family: 'Sora', var(--font-display);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.catalog-qx2 #cover p,
+.catalog-qx2 #cover button {
+  font-family: 'Inter', var(--font-body);
+}
+
+.catalog-qx2 .section-padding {
+  padding-top: clamp(4rem, 8vw, 8rem);
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.catalog-qx2 #overview,
+.catalog-qx2 #variants,
+.catalog-qx2 #materials {
+  background: transparent !important;
+}
+
+.catalog-qx2 #gallery,
+.catalog-qx2 #dimensions,
+.catalog-qx2 #features {
+  background: hsl(0 0% 100% / 0.62) !important;
+}
+
+.catalog-qx2 #assembly {
+  background:
+    radial-gradient(45rem 22rem at 0% 0%, hsl(0 0% 100% / 0.08), transparent 65%),
+    linear-gradient(165deg, hsl(220 12% 14%) 0%, hsl(220 10% 8%) 100%) !important;
+}
+
+.catalog-qx2 h1,
+.catalog-qx2 h2,
+.catalog-qx2 h3,
+.catalog-qx2 h4 {
+  font-family: 'Sora', var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.catalog-qx2 .rounded-lg {
+  border-radius: 1rem;
+}
+
+.catalog-qx2 .border {
+  border-color: hsl(var(--border) / 0.85);
+}
+
+.catalog-qx2 .shadow-md,
+.catalog-qx2 .shadow-sm {
+  box-shadow: 0 12px 32px hsl(224 28% 15% / 0.08);
+}
+
+.catalog-qx2 button {
+  transition: all 220ms ease;
+}
+
+.catalog-qx2 button:hover {
+  transform: translateY(-1px);
+}
+
+.catalog-qx2 #gallery .group {
+  border: 1px solid hsl(var(--border) / 0.7);
+  box-shadow: 0 10px 24px hsl(224 28% 15% / 0.07);
+}
+
+.catalog-qx2 #features [role='tabpanel'],
+.catalog-qx2 #dimensions .lg\:col-span-3,
+.catalog-qx2 #assembly .rounded-lg {
+  backdrop-filter: blur(6px);
+}
+
+.catalog-qx2 #overview .bg-surface,
+.catalog-qx2 #variants .bg-surface,
+.catalog-qx2 #features .bg-surface-elevated,
+.catalog-qx2 #dimensions .bg-surface-elevated {
+  background: hsl(0 0% 100% / 0.75) !important;
 }

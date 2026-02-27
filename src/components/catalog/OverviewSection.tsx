@@ -56,7 +56,7 @@ const OverviewSection = ({ data }: OverviewSectionProps) => {
                       .getElementById(label.toLowerCase())
                       ?.scrollIntoView({ behavior: 'smooth' })
                   }
-                  className="px-4 py-2 border border-border rounded-md text-sm font-medium text-foreground hover:bg-muted transition-colors min-h-[44px]"
+                  className="px-6 py-3 bg-foreground text-background rounded-full text-sm font-bold tracking-wide hover:scale-105 transition-transform min-h-[44px]"
                 >
                   {label}
                 </button>
@@ -68,22 +68,25 @@ const OverviewSection = ({ data }: OverviewSectionProps) => {
             initial={{ opacity: 0, x: 40 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
+            className="w-full flex justify-center lg:justify-end"
           >
-            <figure className="bg-surface rounded-lg p-8 lg:p-12">
-              <img
-                src={data.packshotImage}
-                alt={data.packshotImageAlt}
-                className="w-full h-auto"
-                loading="lazy"
-              />
-              <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+            <figure className="w-full overflow-hidden bg-transparent">
+              <div className="relative aspect-auto bg-surface/50 mix-blend-multiply flex items-center justify-center p-8 lg:p-12">
+                <img
+                  src={data.packshotImage}
+                  alt={data.packshotImageAlt}
+                  className="w-full h-auto object-contain max-h-[600px] hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="mt-6 text-center text-sm font-medium tracking-wide text-muted-foreground uppercase">
                 {data.packshotCaption}
               </figcaption>
             </figure>
           </motion.div>
         </div>
 
-        <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-32 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {data.features.map((f, i) => {
             const Icon = getIcon(f.icon);
             return (
@@ -92,15 +95,15 @@ const OverviewSection = ({ data }: OverviewSectionProps) => {
                 initial={{ opacity: 0, y: 24 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                className="bg-surface-elevated border border-border rounded-lg p-6 hover:shadow-md transition-shadow"
+                className="group"
               >
-                <div className="w-10 h-10 rounded-md bg-warm-light flex items-center justify-center mb-4">
-                  <Icon size={20} className="text-accent" />
+                <div className="w-12 h-12 rounded-2xl bg-foreground text-background flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Icon size={24} />
                 </div>
-                <h3 className="font-display font-semibold text-foreground text-base mb-1">
+                <h3 className="font-display font-black text-foreground text-xl mb-2">
                   {f.title}
                 </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-muted-foreground text-base leading-relaxed">
                   {f.desc}
                 </p>
               </motion.div>

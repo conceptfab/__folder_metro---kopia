@@ -26,6 +26,8 @@ export default function CatalogPage() {
     brandName: string;
   } | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const isQx2Catalog = (catalogId ?? '').toUpperCase() === 'QX-2';
+  const isQx1Catalog = (catalogId ?? '').toUpperCase() === 'QX-1';
 
   useEffect(() => {
     getGlobalConfig().then((cfg) => setGlobalConfig(cfg));
@@ -50,9 +52,10 @@ export default function CatalogPage() {
 
   useEffect(() => {
     if (catalog && catalog !== 'loading') {
-      document.title = catalog.meta.title;
+      const variantName = catalogId ? catalogId.toUpperCase() : '';
+      document.title = `${variantName} - ${catalog.meta.title}`;
     }
-  }, [catalog]);
+  }, [catalog, catalogId]);
 
   useEffect(() => {
     if (notFound || catalog === null) {
@@ -77,7 +80,7 @@ export default function CatalogPage() {
   }
 
   return (
-    <>
+    <div className={isQx2Catalog ? 'catalog-qx2' : undefined}>
       <a href="#overview" className="skip-link">
         Skip to main content
       </a>
@@ -88,6 +91,7 @@ export default function CatalogPage() {
           globalConfig?.brandName ?? catalog.hero.brandLabel
         ).toUpperCase()}
         backToCatalogListHref="/"
+        variant={isQx2Catalog ? 'qx2' : isQx1Catalog ? 'qx1' : 'default'}
       />
 
       <main id="main-content" lang="en">
@@ -100,6 +104,6 @@ export default function CatalogPage() {
         <FeaturesSection data={catalog.features} />
         <AssemblySection data={catalog.assembly} />
       </main>
-    </>
+    </div>
   );
 }
